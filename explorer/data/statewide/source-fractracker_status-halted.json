@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-17T17:49:04.518755+00:00",
+ "generated": "2026-12-06T18:41:01.591744+00:00",
  "results": {
   "climate": {
    "climate": [
@@ -77,8 +77,8 @@
      "resistance": null,
      "nda": "1 facilities report an NDA",
      "state": null,
-     "county": "127 counties in 37 states",
-     "actions": "117 facilities in places with a local action",
+     "county": "126 counties in 37 states",
+     "actions": "120 facilities in places with a local action",
      "nearby": "5 facilities with another source within 1.5 km"
     }
    ]

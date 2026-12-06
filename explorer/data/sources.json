@@ -1,15 +1,15 @@
 {
- "generated": "2026-11-17T17:49:06.656Z",
+ "generated": "2026-12-06T18:32:24.624Z",
  "catalog": "https://s3-west.nrp-nautilus.io/public-data/stac/catalog.json",
  "datasets": [
   {
-   "id": "fractracker-data-centers",
+   "id": "datacenters/fractracker/data-centers",
    "prefixes": [
     "https://s3-west.nrp-nautilus.io/public-datacenters/fractracker/data-centers.pmtiles",
     "s3://public-datacenters/fractracker/data-centers.parquet"
    ],
    "stac": {
-    "id": "fractracker-data-centers",
+    "id": "datacenters/fractracker/data-centers",
     "title": "FracTracker U.S. data centers (1,733 facilities)",
     "license": "other",
     "providers": [
@@ -26,7 +26,7 @@
       "roles": [
        "processor"
       ],
-      "url": "https://github.com/boettiger-lab/data-workflows"
+      "url": "https://github.com/SchmidtDSE/geo-workflows"
      },
      {
       "name": "National Research Platform",
@@ -40,7 +40,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/fractracker/data-centers/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/fractracker/data-centers/collection.json",
       "type": "application/json"
      },
      {
@@ -59,13 +59,13 @@
    }
   },
   {
-   "id": "epoch-ai-data-centers",
+   "id": "datacenters/epoch/ai-data-centers",
    "prefixes": [
     "https://s3-west.nrp-nautilus.io/public-datacenters/epoch/ai-data-centers.pmtiles",
     "s3://public-datacenters/epoch/ai-data-centers.parquet"
    ],
    "stac": {
-    "id": "epoch-ai-data-centers",
+    "id": "datacenters/epoch/ai-data-centers",
     "title": "Epoch AI data centers (96 sites, global)",
     "license": "CC-BY-4.0",
     "providers": [
@@ -96,7 +96,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/epoch/ai-data-centers/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/epoch/ai-data-centers/collection.json",
       "type": "application/json"
      },
      {
@@ -115,13 +115,13 @@
    }
   },
   {
-   "id": "pnnl-im3-atlas-campus",
+   "id": "datacenters/pnnl-im3/atlas-campus",
    "prefixes": [
     "https://s3-west.nrp-nautilus.io/public-datacenters/pnnl-im3/atlas-campus.pmtiles",
     "s3://public-datacenters/pnnl-im3/atlas-campus.parquet"
    ],
    "stac": {
-    "id": "pnnl-im3-atlas-campus",
+    "id": "datacenters/pnnl-im3/atlas-campus",
     "title": "IM3 data center atlas: campus outlines (249 campuses)",
     "license": "ODbL-1.0",
     "providers": [
@@ -142,9 +142,6 @@
      },
      {
       "name": "MSD-LIVE Data Repository",
-      "roles": [
-       "host"
-      ],
       "url": "https://data.msdlive.org/records/qxpk8-yae09"
      },
      {
@@ -167,7 +164,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/pnnl-im3/atlas-campus/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/pnnl-im3/atlas-campus/collection.json",
       "type": "application/json"
      },
      {
@@ -192,13 +189,13 @@
    }
   },
   {
-   "id": "pnnl-im3-projected",
+   "id": "datacenters/pnnl-im3/projected",
    "prefixes": [
     "https://s3-west.nrp-nautilus.io/public-datacenters/pnnl-im3/projected.pmtiles",
     "s3://public-datacenters/pnnl-im3/projected.parquet"
    ],
    "stac": {
-    "id": "pnnl-im3-projected",
+    "id": "datacenters/pnnl-im3/projected",
     "title": "IM3 projected U.S. data center sites to 2035 (20 growth and market scenarios)",
     "license": "CC-BY-4.0",
     "providers": [
@@ -212,9 +209,6 @@
      },
      {
       "name": "MSD-LIVE Data Repository",
-      "roles": [
-       "host"
-      ],
       "url": "https://data.msdlive.org/records/r0cga-34g05"
      },
      {
@@ -237,7 +231,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/pnnl-im3/projected/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/pnnl-im3/projected/collection.json",
       "type": "application/json"
      },
      {
@@ -262,12 +256,12 @@
    }
   },
   {
-   "id": "census-2024-county",
+   "id": "census/census-2024/county",
    "prefixes": [
     "s3://public-census/census-2024/county/hex"
    ],
    "stac": {
-    "id": "census-2024-county",
+    "id": "census/census-2024/county",
     "title": "US Census 2024 County Boundaries with H3 Indexing",
     "license": "public-domain",
     "providers": [
@@ -292,7 +286,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-census/census-2024/county/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-census/census-2024/county/collection.json",
       "type": "application/json"
      },
      {
@@ -308,12 +302,12 @@
    }
   },
   {
-   "id": "census-2024-state",
+   "id": "census/census-2024/state",
    "prefixes": [
     "s3://public-census/census-2024/state/hex"
    ],
    "stac": {
-    "id": "census-2024-state",
+    "id": "census/census-2024/state",
     "title": "US Census 2024 State Boundaries with H3 Indexing",
     "license": "public-domain",
     "providers": [
@@ -338,7 +332,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-census/census-2024/state/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-census/census-2024/state/collection.json",
       "type": "application/json"
      },
      {
@@ -355,13 +349,13 @@
    }
   },
   {
-   "id": "fractracker-moratoriums",
+   "id": "datacenters/fractracker/moratoriums",
    "prefixes": [
     "s3://public-datacenters/fractracker/moratoriums/hex"
    ],
    "stac": {
-    "id": "fractracker-moratoriums",
-    "title": "FracTracker data center moratoriums and local actions (841 records in 48 states)",
+    "id": "datacenters/fractracker/moratoriums",
+    "title": "FracTracker data center moratoriums and local actions (1,022 records in 48 states)",
     "license": "other",
     "providers": [
      {
@@ -377,7 +371,7 @@
       "roles": [
        "processor"
       ],
-      "url": "https://github.com/boettiger-lab/data-workflows"
+      "url": "https://github.com/SchmidtDSE/geo-workflows"
      },
      {
       "name": "National Research Platform",
@@ -391,7 +385,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/fractracker/moratoriums/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/fractracker/moratoriums/collection.json",
       "type": "application/json"
      },
      {
@@ -410,12 +404,12 @@
    }
   },
   {
-   "id": "pnnl-im3-atlas-point",
+   "id": "datacenters/pnnl-im3/atlas-point",
    "prefixes": [
     "s3://public-datacenters/pnnl-im3/atlas-point.parquet"
    ],
    "stac": {
-    "id": "pnnl-im3-atlas-point",
+    "id": "datacenters/pnnl-im3/atlas-point",
     "title": "IM3 data center atlas: facility points (128 facilities)",
     "license": "ODbL-1.0",
     "providers": [
@@ -436,9 +430,6 @@
      },
      {
       "name": "MSD-LIVE Data Repository",
-      "roles": [
-       "host"
-      ],
       "url": "https://data.msdlive.org/records/qxpk8-yae09"
      },
      {
@@ -461,7 +452,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/pnnl-im3/atlas-point/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-datacenters/pnnl-im3/atlas-point/collection.json",
       "type": "application/json"
      },
      {
@@ -486,12 +477,12 @@
    }
   },
   {
-   "id": "ghs-pop-2020",
+   "id": "population/ghs-pop-2020",
    "prefixes": [
     "s3://public-population/ghs-pop-2020/hex"
    ],
    "stac": {
-    "id": "ghs-pop-2020",
+    "id": "population/ghs-pop-2020",
     "title": "GHS-POP 2020 Global Population (R2023A, 3 arc-second)",
     "license": "CC-BY-4.0",
     "providers": [
@@ -516,19 +507,19 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-population/ghs-pop-2020/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-population/ghs-pop-2020/collection.json",
       "type": "application/json"
      }
     ]
    }
   },
   {
-   "id": "svi-2022",
+   "id": "social-vulnerability/2022",
    "prefixes": [
     "s3://public-social-vulnerability/svi-2022-tract/hex"
    ],
    "stac": {
-    "id": "svi-2022",
+    "id": "social-vulnerability/2022",
     "title": "CDC Social Vulnerability Index 2022",
     "license": "public-domain",
     "providers": [
@@ -552,7 +543,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-social-vulnerability/2022/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-social-vulnerability/2022/collection.json",
       "type": "application/json"
      },
      {
@@ -564,12 +555,12 @@
    }
   },
   {
-   "id": "acs-2020-2024-blockgroup",
+   "id": "census/acs-2020-2024/blockgroup",
    "prefixes": [
     "s3://public-census/acs-2020-2024/blockgroup/hex"
    ],
    "stac": {
-    "id": "acs-2020-2024-blockgroup",
+    "id": "census/acs-2020-2024/blockgroup",
     "title": "ACS 2020–2024 Block-Group Demographics (with H3 Indexing)",
     "license": "public-domain",
     "providers": [
@@ -594,7 +585,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-census/acs-2020-2024/blockgroup/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-census/acs-2020-2024/blockgroup/collection.json",
       "type": "application/json"
      },
      {
@@ -613,7 +604,7 @@
    "stac": {
     "id": "mappinginequality",
     "title": "Mapping Inequality: Redlining in New Deal America",
-    "license": "CC-BY-NC-SA-4.0",
+    "license": "CC-BY-NC-2.5",
     "providers": [
      {
       "name": "Digital Scholarship Lab, University of Richmond",
@@ -636,24 +627,25 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-mappinginequality/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-mappinginequality/collection.json",
       "type": "application/json"
      },
      {
       "rel": "license",
-      "href": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "title": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International"
+      "href": "https://creativecommons.org/licenses/by-nc/2.5/",
+      "title": "Creative Commons Attribution-NonCommercial 2.5 Generic",
+      "type": "text/html"
      }
     ]
    }
   },
   {
-   "id": "irrecoverable-carbon",
+   "id": "carbon",
    "prefixes": [
     "s3://public-carbon/vulnerable-carbon-2024/hex"
    ],
    "stac": {
-    "id": "irrecoverable-carbon",
+    "id": "carbon",
     "title": "Irrecoverable Earth: Carbon Reserves (v2, 2025 release)",
     "license": "CC-BY-NC-4.0",
     "providers": [
@@ -677,7 +669,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-carbon/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-carbon/collection.json",
       "type": "application/json"
      },
      {
@@ -699,12 +691,12 @@
    }
   },
   {
-   "id": "epa-sab-v3-cws",
+   "id": "epa-water/epa-sab-v3/cws",
    "prefixes": [
     "s3://public-epa-water/epa-sab-v3/cws/hex"
    ],
    "stac": {
-    "id": "epa-sab-v3-cws",
+    "id": "epa-water/epa-sab-v3/cws",
     "title": "EPA Community Water System Service Area Boundaries (v3)",
     "license": "public-domain",
     "providers": [
@@ -729,7 +721,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-epa-water/epa-sab-v3/cws/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-epa-water/epa-sab-v3/cws/collection.json",
       "type": "application/json"
      },
      {
@@ -751,12 +743,12 @@
    }
   },
   {
-   "id": "usgs-wbd-hu12",
+   "id": "usgs-wbd/wbd/hu12",
    "prefixes": [
     "s3://public-usgs-wbd/wbd/hu12/hex"
    ],
    "stac": {
-    "id": "usgs-wbd-hu12",
+    "id": "usgs-wbd/wbd/hu12",
     "title": "USGS WBD — HUC12 Subwatersheds (national)",
     "license": "public-domain",
     "providers": [
@@ -781,7 +773,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-usgs-wbd/wbd/hu12/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-usgs-wbd/wbd/hu12/collection.json",
       "type": "application/json"
      },
      {
@@ -799,12 +791,12 @@
    }
   },
   {
-   "id": "wetlands-nwi",
+   "id": "wetlands/nwi",
    "prefixes": [
     "s3://public-wetlands/nwi-v2/hex"
    ],
    "stac": {
-    "id": "wetlands-nwi",
+    "id": "wetlands/nwi",
     "title": "US National Wetlands Inventory (NWI)",
     "license": "public-domain",
     "providers": [
@@ -817,9 +809,6 @@
      },
      {
       "name": "Source Cooperative (giswqs)",
-      "roles": [
-       "host"
-      ],
       "url": "https://data.source.coop/giswqs/nwi/"
      },
      {
@@ -835,7 +824,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-wetlands/nwi/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-wetlands/nwi/collection.json",
       "type": "application/json"
      },
      {
@@ -853,12 +842,12 @@
    }
   },
   {
-   "id": "flood-hazard",
+   "id": "hazard/flood-hazard",
    "prefixes": [
     "s3://public-hazard/flood-hazard/hex"
    ],
    "stac": {
-    "id": "flood-hazard",
+    "id": "hazard/flood-hazard",
     "title": "FEMA National Flood Hazard Layer — Flood Hazard Zones (National)",
     "license": "public-domain",
     "providers": [
@@ -875,14 +864,15 @@
       "roles": [
        "processor",
        "host"
-      ]
+      ],
+      "url": "https://s3-west.nrp-nautilus.io/public-hazard/"
      }
     ],
     "sci:citation": "Federal Emergency Management Agency (FEMA). (2026). National Flood Hazard Layer (NFHL), S_FLD_HAZ_AR flood hazard zones from effective county FIRM products [Data set]. FEMA. https://www.fema.gov/flood-maps/national-flood-hazard-layer",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-hazard/flood-hazard/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-hazard/flood-hazard/collection.json",
       "type": "application/json"
      },
      {
@@ -894,12 +884,12 @@
    }
   },
   {
-   "id": "nlcd",
+   "id": "land-cover/nlcd",
    "prefixes": [
     "s3://public-land-cover/nlcd/hex-fractions"
    ],
    "stac": {
-    "id": "nlcd",
+    "id": "land-cover/nlcd",
     "title": "Annual NLCD Land Cover & Land-Cover Change, CONUS 1985-2025 (Collection 1.2)",
     "license": "public-domain",
     "providers": [
@@ -914,17 +904,18 @@
      {
       "name": "Boettiger Lab (cng-datasets H3 processing)",
       "roles": [
-       "processor"
+       "processor",
+       "host"
       ],
       "url": "https://s3-west.nrp-nautilus.io/public-land-cover/nlcd/"
      }
     ],
-    "sci:citation": "U.S. Geological Survey (USGS), 2024, Annual NLCD Collection 1 Science Products: U.S. Geological Survey data release, https://doi.org/10.5066/P94UXNTS",
+    "sci:citation": "U.S. Geological Survey, 2024, Annual NLCD Collection 1 Science Products (ver. 1.2, June 2026): U.S. Geological Survey data release, https://doi.org/10.5066/P94UXNTS.",
     "sci:doi": "10.5066/P94UXNTS",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-land-cover/nlcd/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-land-cover/nlcd/collection.json",
       "type": "application/json"
      },
      {
@@ -937,12 +928,12 @@
    }
   },
   {
-   "id": "global-human-modification",
+   "id": "human-modification",
    "prefixes": [
     "s3://public-human-modification/ghm/hex"
    ],
    "stac": {
-    "id": "global-human-modification",
+    "id": "human-modification",
     "title": "Global Human Modification (gHM)",
     "license": "CC-BY-4.0",
     "providers": [
@@ -968,7 +959,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-human-modification/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-human-modification/collection.json",
       "type": "application/json"
      },
      {
@@ -985,12 +976,12 @@
    }
   },
   {
-   "id": "iucn-richness-2025",
+   "id": "iucn",
    "prefixes": [
     "s3://public-iucn/hex/combined_thr_sr"
    ],
    "stac": {
-    "id": "iucn-richness-2025",
+    "id": "iucn",
     "title": "IUCN Species Richness 2025",
     "license": "proprietary",
     "providers": [
@@ -1010,11 +1001,11 @@
       "url": "https://github.com/boettiger-lab"
      }
     ],
-    "sci:citation": "IUCN. 2025. The IUCN Red List of Threatened Species. Version 2025-2. https://www.iucnredlist.org.",
+    "sci:citation": "IUCN. 2025. The IUCN Red List of Threatened Species. Version 2025-1. https://www.iucnredlist.org.",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-iucn/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-iucn/collection.json",
       "type": "application/json"
      },
      {
@@ -1026,12 +1017,12 @@
    }
   },
   {
-   "id": "mobi-species-richness-all",
+   "id": "mobi/mobi-species-richness-all",
    "prefixes": [
     "s3://public-mobi/mobi-species-richness-all/hex"
    ],
    "stac": {
-    "id": "mobi-species-richness-all",
+    "id": "mobi/mobi-species-richness-all",
     "title": "MOBI Species Richness (All Taxa)",
     "license": "CC-BY-NC-4.0",
     "providers": [
@@ -1071,7 +1062,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-mobi/mobi-species-richness-all/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-mobi/mobi-species-richness-all/collection.json",
       "type": "application/json"
      },
      {
@@ -1083,12 +1074,12 @@
    }
   },
   {
-   "id": "usfws-critical-habitat-final",
+   "id": "usfws/critical-habitat/final",
    "prefixes": [
     "s3://public-usfws/critical-habitat/final/hex"
    ],
    "stac": {
-    "id": "usfws-critical-habitat-final",
+    "id": "usfws/critical-habitat/final",
     "title": "USFWS Critical Habitat — Final (Polygon Features)",
     "license": "public-domain",
     "providers": [
@@ -1113,19 +1104,19 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-usfws/critical-habitat/final/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-usfws/critical-habitat/final/collection.json",
       "type": "application/json"
      }
     ]
    }
   },
   {
-   "id": "pad-us-4.1-fee",
+   "id": "padus/padus-4-1/fee",
    "prefixes": [
     "s3://public-padus/padus-4-1/fee/hex"
    ],
    "stac": {
-    "id": "pad-us-4.1-fee",
+    "id": "padus/padus-4-1/fee",
     "title": "PAD-US 4.1 Fee - Fee-Owned Protected Areas",
     "license": "public-domain",
     "providers": [
@@ -1146,10 +1137,12 @@
       "url": "https://github.com/boettiger-lab"
      }
     ],
+    "sci:citation": "U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States (PAD-US) 4.1: U.S. Geological Survey data release, https://doi.org/10.5066/P96WBCHS.",
+    "sci:doi": "10.5066/P96WBCHS",
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-padus/padus-4-1/fee/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-padus/padus-4-1/fee/collection.json",
       "type": "application/json"
      },
      {
@@ -1171,12 +1164,12 @@
    }
   },
   {
-   "id": "usfws-critical-habitat-proposed",
+   "id": "usfws/critical-habitat/proposed",
    "prefixes": [
     "s3://public-usfws/critical-habitat/proposed/hex"
    ],
    "stac": {
-    "id": "usfws-critical-habitat-proposed",
+    "id": "usfws/critical-habitat/proposed",
     "title": "USFWS Critical Habitat — Proposed (Polygon Features)",
     "license": "public-domain",
     "providers": [
@@ -1201,19 +1194,19 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-usfws/critical-habitat/proposed/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-usfws/critical-habitat/proposed/collection.json",
       "type": "application/json"
      }
     ]
    }
   },
   {
-   "id": "usfws-species-ranges",
+   "id": "usfws/species-ranges",
    "prefixes": [
     "s3://public-usfws/species-ranges/hex"
    ],
    "stac": {
-    "id": "usfws-species-ranges",
+    "id": "usfws/species-ranges",
     "title": "USFWS Current Species Ranges",
     "license": "public-domain",
     "providers": [
@@ -1238,7 +1231,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-usfws/species-ranges/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-usfws/species-ranges/collection.json",
       "type": "application/json"
      },
      {
@@ -1257,12 +1250,12 @@
    }
   },
   {
-   "id": "american-rivers-wild-scenic-designated",
+   "id": "rivers/american-rivers/wild-scenic-designated",
    "prefixes": [
     "s3://public-rivers/american-rivers/wild-scenic-designated/hex"
    ],
    "stac": {
-    "id": "american-rivers-wild-scenic-designated",
+    "id": "rivers/american-rivers/wild-scenic-designated",
     "title": "Designated Wild and Scenic Rivers",
     "license": "public-domain",
     "providers": [
@@ -1286,7 +1279,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-rivers/american-rivers/wild-scenic-designated/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-rivers/american-rivers/wild-scenic-designated/collection.json",
       "type": "application/json"
      },
      {
@@ -1303,12 +1296,12 @@
    }
   },
   {
-   "id": "american-rivers-nri-2024",
+   "id": "rivers/american-rivers/nri-2024",
    "prefixes": [
     "s3://public-rivers/american-rivers/nri-2024/hex"
    ],
    "stac": {
-    "id": "american-rivers-nri-2024",
+    "id": "rivers/american-rivers/nri-2024",
     "title": "Nationwide Rivers Inventory 2024 (NRI)",
     "license": "public-domain",
     "providers": [
@@ -1332,7 +1325,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-rivers/american-rivers/nri-2024/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-rivers/american-rivers/nri-2024/collection.json",
       "type": "application/json"
      },
      {
@@ -1349,12 +1342,12 @@
    }
   },
   {
-   "id": "census-2024-aiannh",
+   "id": "census/census-2024/aiannh",
    "prefixes": [
     "s3://public-census/census-2024/aiannh/hex"
    ],
    "stac": {
-    "id": "census-2024-aiannh",
+    "id": "census/census-2024/aiannh",
     "title": "American Indian, Alaska Native and Native Hawaiian Areas (Census TIGER/Line 2024)",
     "license": "public-domain",
     "providers": [
@@ -1379,7 +1372,7 @@
     "links": [
      {
       "rel": "self",
-      "href": "https://s3-west.nrp-nautilus.io/public-census/census-2024/aiannh/stac-collection.json",
+      "href": "https://s3-west.nrp-nautilus.io/public-census/census-2024/aiannh/collection.json",
       "type": "application/json"
      },
      {
