@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-17T17:49:04.518755+00:00",
+ "generated": "2026-12-06T18:41:01.591744+00:00",
  "results": {
   "justice": {
    "justice": [
@@ -10,7 +10,7 @@
      "fmt": "usd",
      "scale": "linear",
      "dir": -1,
-     "value": 90799.07738029347,
+     "value": 90799.07757714395,
      "pct": 43.0,
      "pillar_score": 58.1
     },
@@ -82,7 +82,7 @@
      "dir": 1,
      "value": null,
      "pct": null,
-     "pillar_score": 53.3
+     "pillar_score": 50.6
     },
     {
      "variable": "flood_share",
@@ -93,7 +93,7 @@
      "dir": 1,
      "value": 0.07910890808687615,
      "pct": 44.7,
-     "pillar_score": 53.3
+     "pillar_score": 50.6
     },
     {
      "variable": "water_system",
@@ -104,7 +104,7 @@
      "dir": 1,
      "value": 10718.70933456562,
      "pct": 53.3,
-     "pillar_score": 53.3
+     "pillar_score": 50.6
     },
     {
      "variable": "watershed_peers",
@@ -115,7 +115,7 @@
      "dir": 1,
      "value": null,
      "pct": null,
-     "pillar_score": 53.3
+     "pillar_score": 50.6
     },
     {
      "variable": "wetland_share",
@@ -124,9 +124,9 @@
      "fmt": "pct",
      "scale": "linear",
      "dir": 1,
-     "value": 0.06274005517560073,
-     "pct": 61.8,
-     "pillar_score": 53.3
+     "value": 0.12648808890942698,
+     "pct": 53.9,
+     "pillar_score": 50.6
     }
    ]
   },
@@ -183,7 +183,7 @@
      "fmt": "pct",
      "scale": "linear",
      "dir": 1,
-     "value": 0.24221310633086876,
+     "value": 0.2422145570702403,
      "pct": 95.4,
      "pillar_score": 73.0
     },
@@ -211,7 +211,7 @@
      "dir": -1,
      "value": 3.0,
      "pct": 43.1,
-     "pillar_score": 38.0
+     "pillar_score": 37.4
     },
     {
      "variable": "floodplain_mi",
@@ -222,7 +222,7 @@
      "dir": -1,
      "value": 1.5590000000000002,
      "pct": 8.6,
-     "pillar_score": 38.0
+     "pillar_score": 37.4
     },
     {
      "variable": "listed_species",
@@ -233,7 +233,7 @@
      "dir": 1,
      "value": 4.692698706099815,
      "pct": 57.9,
-     "pillar_score": 38.0
+     "pillar_score": 37.4
     },
     {
      "variable": "on_site",
@@ -242,9 +242,9 @@
      "fmt": "int",
      "scale": "linear",
      "dir": 1,
-     "value": 0.7097966728280961,
-     "pct": 29.6,
-     "pillar_score": 38.0
+     "value": 0.7740295748613678,
+     "pct": 27.0,
+     "pillar_score": 37.4
     },
     {
      "variable": "proposed_habitat_mi",
@@ -255,7 +255,7 @@
      "dir": -1,
      "value": 3.0,
      "pct": 49.0,
-     "pillar_score": 38.0
+     "pillar_score": 37.4
     },
     {
      "variable": "river_mi",
@@ -266,7 +266,7 @@
      "dir": -1,
      "value": 3.0,
      "pct": 41.4,
-     "pillar_score": 38.0
+     "pillar_score": 37.4
     },
     {
      "variable": "tribal_mi",
@@ -277,7 +277,7 @@
      "dir": -1,
      "value": 3.0,
      "pct": 49.0,
-     "pillar_score": 38.0
+     "pillar_score": 37.4
     },
     {
      "variable": "wetland_mi",
@@ -286,9 +286,9 @@
      "fmt": "num1",
      "scale": "linear",
      "dir": -1,
-     "value": 0.56015,
-     "pct": 25.0,
-     "pillar_score": 38.0
+     "value": 0.5495,
+     "pct": 23.0,
+     "pillar_score": 37.4
     }
    ]
   }
