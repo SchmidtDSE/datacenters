@@ -5,7 +5,7 @@ Edit the layer list here rather than hand-editing the JSON.
 """
 import json
 
-GLEN = "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.5.2"
+GLEN = "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0"
 S3 = "https://s3-west.nrp-nautilus.io"
 DC = f"{S3}/public-datacenters"
 
@@ -74,8 +74,8 @@ def projected(alias, growth, name, color, visible=False):
 collections = [
     # ── Data centers ──────────────────────────────────────────────
     {
-        "collection_id": "fractracker-data-centers",
-        "collection_url": f"{DC}/fractracker/data-centers/stac-collection.json",
+        "collection_id": "datacenters/fractracker/data-centers",
+        "collection_url": f"{DC}/fractracker/data-centers/collection.json",
         "assets": [{
             "id": "data-centers-pmtiles",
             "display_name": "Existing and proposed data centers",
@@ -95,8 +95,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "epoch-ai-data-centers",
-        "collection_url": f"{DC}/epoch/ai-data-centers/stac-collection.json",
+        "collection_id": "datacenters/epoch/ai-data-centers",
+        "collection_url": f"{DC}/epoch/ai-data-centers/collection.json",
         "assets": [{
             "id": "ai-data-centers-pmtiles",
             "display_name": "Large AI data centers",
@@ -116,8 +116,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "epoch-ai-data-center-footprints",
-        "collection_url": f"{DC}/epoch/ai-data-center-footprints/stac-collection.json",
+        "collection_id": "datacenters/epoch/ai-data-center-footprints",
+        "collection_url": f"{DC}/epoch/ai-data-center-footprints/collection.json",
         "assets": [{
             "id": "ai-data-center-footprints-pmtiles",
             "display_name": "AI data center footprints",
@@ -132,8 +132,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "pnnl-im3-atlas-campus",
-        "collection_url": f"{DC}/pnnl-im3/atlas-campus/stac-collection.json",
+        "collection_id": "datacenters/pnnl-im3/atlas-campus",
+        "collection_url": f"{DC}/pnnl-im3/atlas-campus/collection.json",
         "assets": [{
             "id": "atlas-campus-pmtiles",
             "display_name": "Mapped data center campuses",
@@ -145,8 +145,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "pnnl-im3-atlas-building",
-        "collection_url": f"{DC}/pnnl-im3/atlas-building/stac-collection.json",
+        "collection_id": "datacenters/pnnl-im3/atlas-building",
+        "collection_url": f"{DC}/pnnl-im3/atlas-building/collection.json",
         "assets": [{
             "id": "atlas-building-pmtiles",
             "display_name": "Mapped data center buildings",
@@ -158,8 +158,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "pnnl-im3-atlas-point",
-        "collection_url": f"{DC}/pnnl-im3/atlas-point/stac-collection.json",
+        "collection_id": "datacenters/pnnl-im3/atlas-point",
+        "collection_url": f"{DC}/pnnl-im3/atlas-point/collection.json",
         "assets": [{
             "id": "atlas-point-pmtiles",
             "display_name": "Mapped data center points",
@@ -173,8 +173,8 @@ collections = [
     },
     # ── Projections and local actions ─────────────────────────────
     {
-        "collection_id": "pnnl-im3-projected",
-        "collection_url": f"{DC}/pnnl-im3/projected/stac-collection.json",
+        "collection_id": "datacenters/pnnl-im3/projected",
+        "collection_url": f"{DC}/pnnl-im3/projected/collection.json",
         "assets": [
             projected("projected-moderate", "moderate",
                       "Projected sites to 2035 under moderate growth", "#fd8d3c"),
@@ -184,8 +184,8 @@ collections = [
         "group": "Projections and local actions",
     },
     {
-        "collection_id": "fractracker-moratoriums",
-        "collection_url": f"{DC}/fractracker/moratoriums/stac-collection.json",
+        "collection_id": "datacenters/fractracker/moratoriums",
+        "collection_url": f"{DC}/fractracker/moratoriums/collection.json",
         "assets": [{
             "id": "moratoriums-pmtiles",
             "display_name": "Local moratoriums and restrictions",
@@ -202,8 +202,8 @@ collections = [
     },
     # ── Equity ────────────────────────────────────────────────────
     {
-        "collection_id": "svi-2022",
-        "collection_url": f"{S3}/public-social-vulnerability/2022/stac-collection.json",
+        "collection_id": "social-vulnerability/2022",
+        "collection_url": f"{S3}/public-social-vulnerability/2022/collection.json",
         "assets": [
             {
                 "id": "tract-pmtiles",
@@ -234,8 +234,8 @@ collections = [
         ],
     },
     {
-        "collection_id": "acs-2020-2024-blockgroup",
-        "collection_url": f"{S3}/public-census/acs-2020-2024/blockgroup/stac-collection.json",
+        "collection_id": "census/acs-2020-2024/blockgroup",
+        "collection_url": f"{S3}/public-census/acs-2020-2024/blockgroup/collection.json",
         "assets": [{
             "id": "blockgroup-pmtiles",
             "display_name": "Median household income by block group",
@@ -254,7 +254,7 @@ collections = [
     },
     {
         "collection_id": "mappinginequality",
-        "collection_url": f"{S3}/public-mappinginequality/stac-collection.json",
+        "collection_url": f"{S3}/public-mappinginequality/collection.json",
         "assets": [{
             "id": "mappinginequality-pmtiles",
             "display_name": "Historical redlining grades",
@@ -272,8 +272,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "ghs-pop-2020",
-        "collection_url": f"{S3}/public-population/ghs-pop-2020/stac-collection.json",
+        "collection_id": "population/ghs-pop-2020",
+        "collection_url": f"{S3}/public-population/ghs-pop-2020/collection.json",
         "assets": [{
             "id": "ghs-pop-2020-cog",
             "display_name": "Population density in 2020",
@@ -287,8 +287,8 @@ collections = [
     },
     # ── Water ─────────────────────────────────────────────────────
     {
-        "collection_id": "epa-sab-v3-cws",
-        "collection_url": f"{S3}/public-epa-water/epa-sab-v3/cws/stac-collection.json",
+        "collection_id": "epa-water/epa-sab-v3/cws",
+        "collection_url": f"{S3}/public-epa-water/epa-sab-v3/cws/collection.json",
         "assets": [{
             "id": "sab-cws-pmtiles",
             "display_name": "Community water system service areas",
@@ -300,8 +300,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "usgs-wbd-hu8",
-        "collection_url": f"{S3}/public-usgs-wbd/wbd/hu8/stac-collection.json",
+        "collection_id": "usgs-wbd/wbd/hu8",
+        "collection_url": f"{S3}/public-usgs-wbd/wbd/hu8/collection.json",
         "assets": [{
             "id": "hu8-pmtiles",
             "display_name": "Watersheds",
@@ -313,8 +313,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "wetlands-nwi",
-        "collection_url": f"{S3}/public-wetlands/nwi/stac-collection.json",
+        "collection_id": "wetlands/nwi",
+        "collection_url": f"{S3}/public-wetlands/nwi/collection.json",
         "assets": [{
             "id": "nwi-pmtiles",
             "display_name": "Wetlands",
@@ -333,8 +333,8 @@ collections = [
     },
     # ── Hazards ───────────────────────────────────────────────────
     {
-        "collection_id": "flood-hazard",
-        "collection_url": f"{S3}/public-hazard/flood-hazard/stac-collection.json",
+        "collection_id": "hazard/flood-hazard",
+        "collection_url": f"{S3}/public-hazard/flood-hazard/collection.json",
         "assets": [{
             "id": "flood-hazard-pmtiles",
             "display_name": "Flood hazard zones",
@@ -352,8 +352,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "sea-level-rise",
-        "collection_url": f"{S3}/public-hazard/sea-level-rise/stac-collection.json",
+        "collection_id": "hazard/sea-level-rise",
+        "collection_url": f"{S3}/public-hazard/sea-level-rise/collection.json",
         "assets": [{
             "id": "sea-level-rise-pmtiles",
             "display_name": "Sea level rise of 5 feet",
@@ -365,8 +365,8 @@ collections = [
     },
     # ── Land and habitat ──────────────────────────────────────────
     {
-        "collection_id": "pad-us-4.1-fee",
-        "collection_url": f"{S3}/public-padus/padus-4-1/fee/stac-collection.json",
+        "collection_id": "padus/padus-4-1/fee",
+        "collection_url": f"{S3}/public-padus/padus-4-1/fee/collection.json",
         "assets": [{
             "id": "fee-pmtiles",
             "display_name": "Protected areas",
@@ -384,8 +384,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "usfws-species-ranges",
-        "collection_url": f"{S3}/public-usfws/species-ranges/stac-collection.json",
+        "collection_id": "usfws/species-ranges",
+        "collection_url": f"{S3}/public-usfws/species-ranges/collection.json",
         "assets": [{
             "id": "species-ranges-pmtiles",
             "display_name": "Listed species ranges",
@@ -400,8 +400,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "usfws-critical-habitat-final",
-        "collection_url": f"{S3}/public-usfws/critical-habitat/final/stac-collection.json",
+        "collection_id": "usfws/critical-habitat/final",
+        "collection_url": f"{S3}/public-usfws/critical-habitat/final/collection.json",
         "assets": [{
             "id": "final-pmtiles",
             "display_name": "Critical habitat",
@@ -413,8 +413,8 @@ collections = [
         }],
     },
     {
-        "collection_id": "nlcd",
-        "collection_url": f"{S3}/public-land-cover/nlcd/stac-collection.json",
+        "collection_id": "land-cover/nlcd",
+        "collection_url": f"{S3}/public-land-cover/nlcd/collection.json",
         "assets": [{"id": "nlcd-cog-2024", "display_name": "Land cover in 2024",
                     "group": "Land and habitat", "legend_type": "categorical"}],
     },
@@ -422,16 +422,16 @@ collections = [
 
 BOUNDS = {"name": "Boundaries", "collapsed": True}
 for cid, path, asset, name, color, width, tips in [
-    ("census-2024-state", "census-2024/state", "state-pmtiles", "States", "#6A1B9A", 0.8,
+    ("census/census-2024/state", "census-2024/state", "state-pmtiles", "States", "#6A1B9A", 0.8,
      ["NAME", "STUSPS", "GEOID"]),
-    ("census-2024-county", "census-2024/county", "county-pmtiles", "Counties", "#6A1B9A", 0.4,
+    ("census/census-2024/county", "census-2024/county", "county-pmtiles", "Counties", "#6A1B9A", 0.4,
      ["NAMELSAD", "STATEFP", "GEOID"]),
-    ("census-2024-tract", "census-2024/tract", "tract-pmtiles", "Census tracts", "#6A1B9A", 0.25,
+    ("census/census-2024/tract", "census-2024/tract", "tract-pmtiles", "Census tracts", "#6A1B9A", 0.25,
      ["NAMELSAD", "GEOID", "COUNTYFP"]),
 ]:
     collections.append({
         "collection_id": cid,
-        "collection_url": f"{S3}/public-census/{path}/stac-collection.json",
+        "collection_url": f"{S3}/public-census/{path}/collection.json",
         "group": BOUNDS,
         "assets": [{"id": asset, "display_name": name, "visible": False,
                     "default_style": {"fill-color": color, "fill-opacity": 0.03},
@@ -439,8 +439,8 @@ for cid, path, asset, name, color, width, tips in [
                     "tooltip_fields": tips}],
     })
 collections.append({
-    "collection_id": "census-2024-aiannh",
-    "collection_url": f"{S3}/public-census/census-2024/aiannh/stac-collection.json",
+    "collection_id": "census/census-2024/aiannh",
+    "collection_url": f"{S3}/public-census/census-2024/aiannh/collection.json",
     "group": BOUNDS,
     "assets": [{"id": "aiannh-pmtiles", "display_name": "Tribal land", "visible": False,
                 "default_style": {"fill-color": "#8D6E63", "fill-opacity": 0.3},
@@ -456,13 +456,13 @@ collections.append({
 # fills go first, boundary outlines and local actions above them, and data center points last
 # so no layer covers them.
 DRAW_ORDER = [
-    "nlcd", "pad-us-4.1-fee", "usfws-species-ranges", "usfws-critical-habitat-final", "sea-level-rise", "flood-hazard",
-    "wetlands-nwi", "usgs-wbd-hu8", "epa-sab-v3-cws", "ghs-pop-2020", "mappinginequality",
-    "acs-2020-2024-blockgroup", "svi-2022", "census-2024-aiannh",
-    "census-2024-tract", "census-2024-county", "census-2024-state",
-    "fractracker-moratoriums", "pnnl-im3-projected",
-    "pnnl-im3-atlas-campus", "pnnl-im3-atlas-building", "epoch-ai-data-center-footprints",
-    "pnnl-im3-atlas-point", "epoch-ai-data-centers", "fractracker-data-centers",
+    "land-cover/nlcd", "padus/padus-4-1/fee", "usfws/species-ranges", "usfws/critical-habitat/final", "hazard/sea-level-rise", "hazard/flood-hazard",
+    "wetlands/nwi", "usgs-wbd/wbd/hu8", "epa-water/epa-sab-v3/cws", "population/ghs-pop-2020", "mappinginequality",
+    "census/acs-2020-2024/blockgroup", "social-vulnerability/2022", "census/census-2024/aiannh",
+    "census/census-2024/tract", "census/census-2024/county", "census/census-2024/state",
+    "datacenters/fractracker/moratoriums", "datacenters/pnnl-im3/projected",
+    "datacenters/pnnl-im3/atlas-campus", "datacenters/pnnl-im3/atlas-building", "datacenters/epoch/ai-data-center-footprints",
+    "datacenters/pnnl-im3/atlas-point", "datacenters/epoch/ai-data-centers", "datacenters/fractracker/data-centers",
 ]
 assert sorted(DRAW_ORDER) == sorted(c["collection_id"] for c in collections), "update DRAW_ORDER"
 collections.sort(key=lambda c: DRAW_ORDER.index(c["collection_id"]))
