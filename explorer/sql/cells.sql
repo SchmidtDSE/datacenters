@@ -1,6 +1,6 @@
 -- The chosen data center's cells: the res-8 cells whose centre lies within {{RADIUS}} miles of
 -- its point ({{LAT}}, {{LON}} from list.sql), as units.sql's ring. The report's queries rank
--- every facility and do not read these; the map's radius layer and the chat's {{CELLS}} do.
+-- every facility and do not read these; the map's radius layer and the chat's cells token do.
 SELECT DISTINCT h3_cell_to_parent(h8, 0)::BIGINT AS h0, h8
 FROM (
   SELECT UNNEST(h3_grid_disk(h3_latlng_to_cell({{LAT}}, {{LON}}, 8),
