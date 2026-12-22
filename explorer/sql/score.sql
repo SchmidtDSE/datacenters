@@ -9,8 +9,9 @@ ranked AS (
   FROM vals
   WINDOW w AS (PARTITION BY variable, value IS NULL ORDER BY dir * value)
 )
--- value is kept to 4 significant figures
-SELECT id, variable, label,
+-- value is kept to 4 significant figures. The id is offset by source (see units.sql), so the
+-- four sources' facilities have distinct ids in the map app's one list of data centers.
+SELECT id + CASE '{{SOURCE}}' WHEN 'epoch' THEN 1000000 WHEN 'pnnl-atlas' THEN 2000000 WHEN 'pnnl-projected' THEN 3000000 ELSE 0 END AS id, variable, label,
        CASE WHEN value IS NULL OR value = 0 THEN value
             ELSE ROUND(value, 3 - CAST(FLOOR(LOG10(ABS(value))) AS INTEGER)) END AS value,
        unit, fmt, scale, dir, pct,

@@ -2,7 +2,10 @@
 -- cells. Shared by every theme: scripts/build-explorer-sql.py puts this in front of each
 -- theme body, so every pillar ranks exactly the same facilities.
 --   fac   one row per facility: id (_cng_fid of the source's own file, which is also the
---         boundary tiles' id), name, status class, lat, lon.
+--         map tiles' id), name, status class, lat, lon. The queries' output adds a base
+--         per source to the id (FracTracker 0, Epoch AI 1000000, PNNL atlas 2000000, PNNL
+--         projected 3000000), so the map app's one list of data centers (list.sql) gives
+--         every facility of every source its own id.
 --   site  the res-8 cell holding the facility point (about 0.7 km²), for site variables.
 --   ring  the res-8 cells whose centre lies within {{RADIUS}} miles of the facility.
 -- FracTracker statuses are grouped into four classes and filtered by {{STATUS}}. Epoch is

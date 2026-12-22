@@ -2,6 +2,8 @@
 
 **Status: first version built, scores provisional.** The explorer in this folder follows this design, with the changes and decisions noted below. The variables, directions and weights have not been reviewed.
 
+This design was written for the glen-charts page. Since December 2026 the explorer is the report in the map app, on GLEN v5, with the same SQL; [README.md](README.md) says how it runs there.
+
 ## Purpose
 
 The Data Center Explorer ranks individual US data centers by their likely impacts in four areas: environmental justice, climate footprint, water, and biodiversity and land. A reader picks a source and a project status, sees every facility ranked in a leaderboard, opens a scorecard for any one facility, and compares it with national aggregates. It is a no-LLM companion to the map and chat app, served at `/explorer/`, as the Wetland Basin Explorer is for wetlands-v2.

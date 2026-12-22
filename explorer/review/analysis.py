@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Numbers, tables and figures for the scoring review (review/report.md).
 
-Reads the explorer's precomputed rows (explorer/data/results) and its config, so it needs no
-network. Writes build/values.json, build/*.md tables and build/*.png figures.
+Reads the explorer's precomputed rows (explorer/data/results, kept for this review) and the
+Leaderboard's weights in layers-input.json, so it needs no network. Writes build/values.json,
+build/*.md tables and build/*.png figures.
 
   python3 explorer/review/analysis.py
 """
@@ -19,8 +20,9 @@ HERE = Path(__file__).resolve().parent
 EXPLORER = HERE.parent
 BUILD = HERE / "build"
 BUILD.mkdir(exist_ok=True)
-APP = json.loads((EXPLORER / "config" / "app.json").read_text())
-PILLARS = [p["theme"] for p in APP["leaderboard"]["pillars"]]
+# the Leaderboard's pillars and default weights, from the map app's report
+TABLE = json.loads((EXPLORER.parent / "layers-input.json").read_text())["table"]
+PILLARS = TABLE["sections"]
 SOURCES = {"fractracker": "source-fractracker_status-all", "epoch": "source-epoch",
            "pnnl-atlas": "source-pnnl_atlas", "pnnl-projected": "growth-moderate_source-pnnl_projected"}
 RADIUS = 3
@@ -28,11 +30,13 @@ RADIUS = 3
 
 def weights():
     """Default leaderboard weights: {pillar: w} and {pillar.variable: w}."""
-    pw, vw = {}, {}
-    for p in APP["leaderboard"]["pillars"]:
-        pw[p["theme"]] = p.get("weight", 1)
-        for v, o in (p.get("variables") or {}).items():
-            vw[f"{p['theme']}.{v}"] = o.get("weight", 1)
+    pw, vw = {p: 1 for p in PILLARS}, {}
+    for k, w in (TABLE.get("weights") or {}).items():
+        w = w.get("weight", 1) if isinstance(w, dict) else w
+        if "." in k:
+            vw[k] = w
+        else:
+            pw[k] = w
     return pw, vw
 
 
@@ -94,7 +98,7 @@ def main():
     df = load("fractracker")
     values["n_facilities"] = df["id"].nunique()
     values["n_variables"] = df.groupby(["pillar", "variable"]).ngroups
-    pillar_label = {t: json.loads((EXPLORER / "config" / "themes" / t / "theme.json").read_text())["label"] for t in PILLARS}
+    pillar_label = {t: json.loads((EXPLORER / "config" / "themes" / t / "section.json").read_text())["label"] for t in PILLARS}
 
     # variables: coverage, ties
     vt = variable_table(df, vw)

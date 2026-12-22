@@ -4,7 +4,10 @@ WITH
 -- cells. Shared by every theme: scripts/build-explorer-sql.py puts this in front of each
 -- theme body, so every pillar ranks exactly the same facilities.
 --   fac   one row per facility: id (_cng_fid of the source's own file, which is also the
---         boundary tiles' id), name, status class, lat, lon.
+--         map tiles' id), name, status class, lat, lon. The queries' output adds a base
+--         per source to the id (FracTracker 0, Epoch AI 1000000, PNNL atlas 2000000, PNNL
+--         projected 3000000), so the map app's one list of data centers (list.sql) gives
+--         every facility of every source its own id.
 --   site  the res-8 cell holding the facility point (about 0.7 km²), for site variables.
 --   ring  the res-8 cells whose centre lies within {{RADIUS}} miles of the facility.
 -- FracTracker statuses are grouped into four classes and filtered by {{STATUS}}. Epoch is
@@ -112,7 +115,7 @@ near AS (
   )
   GROUP BY id
 )
-SELECT f.id, f.name, a.source, a.status, a.operator, a.tenant, a.mw, a.online, a.power_source, a.dedicated_power,
+SELECT f.id + CASE '{{SOURCE}}' WHEN 'epoch' THEN 1000000 WHEN 'pnnl-atlas' THEN 2000000 WHEN 'pnnl-projected' THEN 3000000 ELSE 0 END AS id, f.name, a.source, a.status, a.operator, a.tenant, a.mw, a.online, a.power_source, a.dedicated_power,
        a.cooling, a.pushback, a.resistance, a.nda, p.state, p.county,
        COALESCE(x.actions, 'None recorded') AS actions, COALESCE(n.nearby, 'None') AS nearby
 FROM fac f LEFT JOIN attr a USING (id) LEFT JOIN place p USING (id) LEFT JOIN actions x USING (id) LEFT JOIN near n USING (id)

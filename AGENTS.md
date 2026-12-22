@@ -23,6 +23,10 @@ The schema below is kept inline so you can work without a network fetch. If it c
 
 **You do not write JavaScript.** The core map, chat, agent, and tool modules are loaded from the CDN. Do not create or modify JS files in a client app repo.
 
+### The Data Center Explorer report (`explorer/`)
+
+The Explore tab's report and the Leaderboard tab are the Data Center Explorer, which was a glen-charts page at `/explorer/` until glen-charts was deprecated. `/explorer/` now forwards to the main app; the redirect is in `k8s/configmap.yaml`. The report is configuration in `layers-input.json` (`subject`, `sections`, `table`, `tabs` and the controls plugin's `controls`), written by `scripts/build-layers.py`. Its sections are `explorer/config/themes/<pillar>/section.json`, and its SQL is generated into `explorer/config/` from `explorer/sql/` by `scripts/build-explorer-sql.py` and `scripts/build-national.py`; edit `explorer/sql/`, never the generated files. The `git-clone` initContainer copies `explorer/config/`, so a push plus a rollout restart deploys it like the main app. `explorer/README.md` has the units, variables, scoring and build steps, `explorer/DESIGN.md` the design, and `explorer/review/` the scoring review. Every score is provisional, and the report says so.
+
 ### Writing the system prompt
 
 **Keep `system-prompt.md` lean.** The MCP query tool (`list_datasets`, `get_schema`) already provides the agent with dataset titles, descriptions, column schemas, coded values, and exact S3 parquet paths at runtime. Do not duplicate any of this in the system prompt — it drifts out of sync and can contradict the tools.
