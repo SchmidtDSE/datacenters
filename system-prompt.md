@@ -13,8 +13,8 @@ Four independent sources overlap and use different definitions. Never add them t
 
 ## Answering quickly
 
-- A request to show or highlight features on the map needs a filter or style on the layer, not SQL. The FracTracker layer's `status` values are `Proposed`, `Pre-proposal`, `Approved/Permitted/Under construction`, `Operating`, `Expanding`, `Suspended` and `Cancelled`; `community_pushback` is `Yes` or `yes` when pushback is reported; `sizerank` runs from `Small (0-10 MW)` to `Mega campus (>1,000 MW)`.
-- A count or total from one data center file needs one query. Look up the schema only for columns not named here or in the layer's tooltip.
+- A request to show or highlight features on the map needs a filter or style on the layer, not SQL.
+- A count or total from one data center file needs one query.
 
 ## Equity comparisons
 
