@@ -52,7 +52,7 @@ near AS (
   )
   GROUP BY id
 )
-SELECT f.id, f.name, a.source, a.status, a.operator, a.tenant, a.mw, a.online, a.power_source, a.dedicated_power,
+SELECT f.id + CASE '{{SOURCE}}' WHEN 'epoch' THEN 1000000 WHEN 'pnnl-atlas' THEN 2000000 WHEN 'pnnl-projected' THEN 3000000 ELSE 0 END AS id, f.name, a.source, a.status, a.operator, a.tenant, a.mw, a.online, a.power_source, a.dedicated_power,
        a.cooling, a.pushback, a.resistance, a.nda, p.state, p.county,
        COALESCE(x.actions, 'None recorded') AS actions, COALESCE(n.nearby, 'None') AS nearby
 FROM fac f LEFT JOIN attr a USING (id) LEFT JOIN place p USING (id) LEFT JOIN actions x USING (id) LEFT JOIN near n USING (id)

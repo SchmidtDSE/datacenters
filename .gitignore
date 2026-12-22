@@ -6,3 +6,6 @@
 
 __pycache__/
 explorer/review/build/
+
+# scripts/build-national.py caches its sample of US locations here
+explorer/data/national/

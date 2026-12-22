@@ -5,7 +5,7 @@ Edit the layer list here rather than hand-editing the JSON.
 """
 import json
 
-GLEN = "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.12.0"
+GLEN = "https://cdn.jsdelivr.net/gh/SchmidtDSE/glen@v5.14.0"
 S3 = "https://s3-west.nrp-nautilus.io"
 DC = f"{S3}/public-datacenters"
 
@@ -467,6 +467,107 @@ DRAW_ORDER = [
 assert sorted(DRAW_ORDER) == sorted(c["collection_id"] for c in collections), "update DRAW_ORDER"
 collections.sort(key=lambda c: DRAW_ORDER.index(c["collection_id"]))
 
+# ── Report ────────────────────────────────────────────────────────
+# The Data Center Explorer, formerly a glen-charts page at /explorer/, is the report on the
+# Explore tab and the Leaderboard tab. Its SQL is in explorer/: edit explorer/sql and run
+# scripts/build-explorer-sql.py, and see explorer/README.md for the variables and scoring.
+EXPLORER = "explorer/config"
+PILLARS = ["justice", "climate", "water", "biodiversity", "regulatory"]
+
+# Settings above the report. Their tokens reach every query, so changing one re-ranks the
+# facilities in view.
+CONTROLS = [
+    {"id": "source", "label": "Source", "token": "SOURCE", "default": "fractracker",
+     "options": [{"value": "fractracker", "label": "FracTracker"},
+                 {"value": "epoch", "label": "Epoch AI"},
+                 {"value": "pnnl-atlas", "label": "PNNL atlas"},
+                 {"value": "pnnl-projected", "label": "PNNL projected"}]},
+    {"id": "status", "label": "Status", "token": "STATUS", "multiple": True, "any": "all", "default": "all",
+     "when": {"source": "fractracker"},
+     "options": [{"value": "all", "label": "All"},
+                 {"value": "proposed", "label": "Proposed"},
+                 {"value": "approved", "label": "Approved or under construction"},
+                 {"value": "operating", "label": "Operating or expanding"},
+                 {"value": "halted", "label": "Suspended or cancelled"}]},
+    {"id": "growth", "label": "Growth scenario", "token": "GROWTH", "default": "moderate",
+     "when": {"source": "pnnl-projected"},
+     "options": [{"value": "low", "label": "Low"}, {"value": "moderate", "label": "Moderate"},
+                 {"value": "high", "label": "High"}, {"value": "higher", "label": "Higher"}]},
+    {"id": "radius", "label": "Radius", "token": "RADIUS", "control": "slider", "options": [1, 3, 5],
+     "default": 3, "format": "{} miles"},
+]
+
+PROVISIONAL = ("<p class=\"tile-note\"><strong>Provisional.</strong> The scores describe the setting of each "
+               "facility and what its source reports about it. They are not measured impacts. Which variables "
+               "belong to each pillar, and how they are weighted, has not been reviewed.</p>")
+
+REPORT = {
+    "subject": {
+        "label": "Data center",
+        "plural": "Data centers",
+        "kinds": [{
+            "id": "facility",
+            "label": "Data centers",
+            "singular": "Data center",
+            "plural": "data centers",
+            "pick": ["list"],
+            "list": {"file": f"{EXPLORER}/list.sql"},
+            "cells": {"file": f"{EXPLORER}/cells.sql"},
+            "hint": "Type a data center's name. The list holds every source; the pillars rank the "
+                    "facilities of the source chosen under Settings.",
+        }],
+        "region": {
+            "id": "us",
+            "label": "United States",
+            "kind_label": "National baseline",
+            "cells": "SELECT DISTINCT h0, h8 FROM read_parquet('s3://public-census/census-2024/state/hex/h0=*/data_0.parquet')",
+        },
+    },
+    "report": {"section_menu": {"label": "Pillars"}},
+    "format": {"nodata": "no data"},
+    "sections": [
+        {
+            "id": "about",
+            "in_menu": False,
+            "cards": [{
+                "type": "text",
+                "html": "<p>Choose a source under Settings, then a data center by name. Each pillar shows the "
+                        "facility's variables and where it ranks among the facilities in view. A higher percentile "
+                        "means a greater potential impact or concern. Choose <em>United States</em> to see where a "
+                        "typical US location would rank among the same facilities.</p>"
+                        + PROVISIONAL +
+                        "<p class=\"tile-note\">The four sources overlap and define a data center differently, so "
+                        "the report ranks one at a time. FracTracker statuses are grouped into four classes, and "
+                        "Proposed includes pre-proposal projects. PNNL IM3 projected sites are modelled sites to "
+                        "2035 under each growth scenario, at market gravity weight 50, not real proposals. "
+                        "Neighbourhood variables count the H3 cells whose centre lies within the radius of the "
+                        "facility.</p>",
+            }],
+        },
+        f"{EXPLORER}/themes/facility/section.json",
+        *[f"{EXPLORER}/themes/{t}/section.json" for t in PILLARS],
+    ],
+    "table": {
+        "title": "Ranks by facility",
+        "intro": "<p>Every facility in view ranked by its overall score, where a higher score means a greater "
+                 "potential impact. Click a name to see it on the map. Adjust the scoring below to see how the "
+                 "ranking changes. Methods are in the <a href=\"https://github.com/SchmidtDSE/datacenters/blob/main/"
+                 "explorer/README.md\" target=\"_blank\" rel=\"noopener\">explorer README</a>.</p>" + PROVISIONAL,
+        "sections": PILLARS,
+        # the regulatory screen's wetlands, floodplains and critical habitat also feed the water and
+        # biodiversity pillars; redlining covers only cities mapped in the 1930s; few records report
+        # dedicated fossil power
+        "weights": {"regulatory": 0, "justice.redlined": {"weight": 0}, "climate.fossil_power": {"weight": 0}},
+        "overall": {
+            "label": "Overall",
+            "note": "Overall: weighted mean of the pillar scores. A pillar score is the weighted mean of its "
+                    "variables' percentiles (0–100, higher means greater potential impact), computed among the "
+                    "facilities in view.",
+        },
+    },
+    "tabs": {"table": "Leaderboard"},
+}
+
 config = {
     "catalog": f"{S3}/public-data/stac/catalog.json",
     "titiler_url": "https://titiler.nrp-nautilus.io",
@@ -478,11 +579,13 @@ config = {
         f"{GLEN}/core/plugins/draw.js",
         {"url": f"{GLEN}/core/plugins/uploads.js", "options": {}},
         f"{GLEN}/core/plugins/geolocate.js",
+        {"url": f"{GLEN}/core/plugins/controls.js", "options": {"controls": CONTROLS}},
     ],
     "auto_approve": True,
+    "export": True,
     "geocoder": {"provider": "nominatim", "search_box": True},
     "geolocate": {"button": True, "agent_tool": True},
-    "sidebar": {"enabled": True, "chat_title": "Chat"},
+    "sidebar": {},
     "view": {"center": [-96, 38.5], "zoom": 4},
     "welcome": {
         "message": "Explore existing, proposed and projected US data centers alongside social vulnerability, income, water and hazard data. Try asking:",
@@ -502,12 +605,13 @@ config = {
     "header": {"nav": [
         {"label": "About", "href": "https://schmidtdse.github.io/glen/", "icon": "info"},
         {"label": "Data", "href": "#data", "icon": "database", "external": False},
-        {"label": "Explorer", "href": "/explorer/", "external": False},
+        {"label": "Methods", "href": "https://github.com/SchmidtDSE/datacenters/blob/main/explorer/README.md", "icon": "info"},
         {"label": "GitHub", "href": "https://github.com/SchmidtDSE/datacenters", "icon": "github"},
         {"label": "Carbon", "href": "https://carbon-api.nrp-nautilus.io/", "icon": "leaf"},
         {"label": "Contact us", "href": "mailto:dse@berkeley.edu", "icon": "mail", "external": False},
     ]},
     "collections": collections,
+    **REPORT,
 }
 
 with open("layers-input.json", "w") as f:
